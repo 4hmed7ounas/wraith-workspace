@@ -1,0 +1,5 @@
+[console_scripts]
+imu_publisher = slam_robot.imu_publisher:main
+motor_controller = slam_robot.motor_controller:main
+obstacle_avoidance = slam_robot.obstacle_avoidance:main
+odometry_publisher = slam_robot.odometry_publisher:main

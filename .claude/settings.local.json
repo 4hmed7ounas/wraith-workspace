@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dpkg:*)",
+      "Bash(awk:*)",
+      "Read(//dev/**)",
+      "Bash(i2cdetect:*)",
+      "Bash(mkdir:*)",
+      "Bash(ros2 pkg create:*)",
+      "Bash(chmod:*)",
+      "Bash(source:*)",
+      "Bash(colcon build:*)",
+      "Bash(pip3 list:*)",
+      "Bash(timeout 3 ros2 topic echo:*)",
+      "Bash(ros2 topic list:*)",
+      "Bash(ros2 node info:*)",
+      "Bash(ros2 lifecycle get:*)",
+      "Read(//home/zaid/slam_maps/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
