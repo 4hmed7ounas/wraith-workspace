@@ -1,0 +1,136 @@
+[0.000000] (-) TimerEvent: {}
+[0.000216] (slam_robot) JobQueued: {'identifier': 'slam_robot', 'dependencies': OrderedDict()}
+[0.000307] (slam_robot) JobStarted: {'identifier': 'slam_robot'}
+[0.093275] (-) TimerEvent: {}
+[0.194251] (-) TimerEvent: {}
+[0.298517] (-) TimerEvent: {}
+[0.398852] (-) TimerEvent: {}
+[0.499197] (-) TimerEvent: {}
+[0.599602] (-) TimerEvent: {}
+[0.700170] (-) TimerEvent: {}
+[0.801353] (-) TimerEvent: {}
+[0.903324] (-) TimerEvent: {}
+[1.005409] (-) TimerEvent: {}
+[1.107097] (-) TimerEvent: {}
+[1.208324] (-) TimerEvent: {}
+[1.311675] (-) TimerEvent: {}
+[1.412511] (-) TimerEvent: {}
+[1.513003] (-) TimerEvent: {}
+[1.613675] (-) TimerEvent: {}
+[1.716226] (-) TimerEvent: {}
+[1.818454] (-) TimerEvent: {}
+[1.921345] (-) TimerEvent: {}
+[2.025058] (-) TimerEvent: {}
+[2.126645] (-) TimerEvent: {}
+[2.229470] (-) TimerEvent: {}
+[2.345342] (-) TimerEvent: {}
+[2.445633] (-) TimerEvent: {}
+[2.547914] (-) TimerEvent: {}
+[2.648991] (-) TimerEvent: {}
+[2.752002] (-) TimerEvent: {}
+[2.853770] (-) TimerEvent: {}
+[2.955528] (-) TimerEvent: {}
+[3.055892] (-) TimerEvent: {}
+[3.157172] (-) TimerEvent: {}
+[3.257520] (-) TimerEvent: {}
+[3.360530] (-) TimerEvent: {}
+[3.461706] (-) TimerEvent: {}
+[3.562481] (-) TimerEvent: {}
+[3.662906] (-) TimerEvent: {}
+[3.764881] (-) TimerEvent: {}
+[3.865185] (-) TimerEvent: {}
+[3.965612] (-) TimerEvent: {}
+[4.066889] (-) TimerEvent: {}
+[4.167835] (-) TimerEvent: {}
+[4.268989] (-) TimerEvent: {}
+[4.369363] (-) TimerEvent: {}
+[4.472772] (-) TimerEvent: {}
+[4.578040] (-) TimerEvent: {}
+[4.679300] (-) TimerEvent: {}
+[4.781971] (-) TimerEvent: {}
+[4.889447] (-) TimerEvent: {}
+[4.993373] (-) TimerEvent: {}
+[5.096706] (-) TimerEvent: {}
+[5.202855] (-) TimerEvent: {}
+[5.304281] (-) TimerEvent: {}
+[5.407173] (-) TimerEvent: {}
+[5.508922] (-) TimerEvent: {}
+[5.613120] (-) TimerEvent: {}
+[5.713403] (-) TimerEvent: {}
+[5.813967] (-) TimerEvent: {}
+[5.915130] (-) TimerEvent: {}
+[6.015331] (-) TimerEvent: {}
+[6.115664] (-) TimerEvent: {}
+[6.216648] (-) TimerEvent: {}
+[6.317612] (-) TimerEvent: {}
+[6.418377] (-) TimerEvent: {}
+[6.520418] (-) TimerEvent: {}
+[6.553988] (slam_robot) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/zaid/SLAM/slam_ws/build/slam_robot/build', '--no-deps', 'symlink_data'], 'cwd': '/home/zaid/SLAM/slam_ws/build/slam_robot', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'LANGUAGE': 'en', 'USER': 'zaid', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'GIT_EDITOR': 'true', 'XDG_SESSION_TYPE': 'x11', 'SHLVL': '2', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/aarch64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/zaid', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'XDG_SEAT_PATH': '/org/freedesktop/DisplayManager/Seat0', 'DBUS_STARTER_BUS_TYPE': 'session', 'SYSTEMD_EXEC_PID': '2404', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1002/bus,guid=ed6543c11692fb89a22782b86925b26d', 'COLORTERM': 'truecolor', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'zaid', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice/app-gnome\\x2dsession\\x2dmanager.slice/gnome-session-manager@ubuntu.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE': 'delta', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/home/zaid/.npm-global/bin:/home/zaid/.npm-global/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/home/zaid/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'SESSION_MANAGER': 'local/zaid-desktop:@/tmp/.ICE-unix/2404,unix/zaid-desktop:/tmp/.ICE-unix/2404', 'GDM_LANG': 'en', 'COREPACK_ENABLE_AUTO_PIN': '0', 'XDG_SESSION_PATH': '/org/freedesktop/DisplayManager/Session0', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/065ea769_843a_4574_83e5_cbc23775a512', 'XDG_RUNTIME_DIR': '/run/user/1002', 'DISPLAY': ':0', 'NoDefaultCurrentDirectoryInExePath': '1', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/home/zaid/.Xauthority', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.110', 'SSH_AUTH_SOCK': '/run/user/1002/keyring/ssh', 'XDG_GREETER_DATA_DIR': '/var/lib/lightdm-data/zaid', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'CLAUDECODE': '1', 'GPG_AGENT_INFO': '/run/user/1002/gnupg/S.gpg-agent:0:1', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/zaid/SLAM/slam_ws/build/slam_robot', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'DBUS_STARTER_ADDRESS': 'unix:path=/run/user/1002/bus,guid=ed6543c11692fb89a22782b86925b26d', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[6.643168] (-) TimerEvent: {}
+[6.745929] (-) TimerEvent: {}
+[6.846692] (-) TimerEvent: {}
+[6.947579] (-) TimerEvent: {}
+[7.048271] (-) TimerEvent: {}
+[7.149683] (-) TimerEvent: {}
+[7.252341] (-) TimerEvent: {}
+[7.353723] (-) TimerEvent: {}
+[7.454284] (-) TimerEvent: {}
+[7.557126] (-) TimerEvent: {}
+[7.659976] (-) TimerEvent: {}
+[7.760916] (-) TimerEvent: {}
+[7.861500] (-) TimerEvent: {}
+[7.973819] (-) TimerEvent: {}
+[8.074199] (-) TimerEvent: {}
+[8.174783] (-) TimerEvent: {}
+[8.278143] (-) TimerEvent: {}
+[8.380034] (-) TimerEvent: {}
+[8.484448] (-) TimerEvent: {}
+[8.585398] (-) TimerEvent: {}
+[8.672842] (slam_robot) StdoutLine: {'line': b'running develop\n'}
+[8.690931] (-) TimerEvent: {}
+[8.794147] (-) TimerEvent: {}
+[8.896201] (-) TimerEvent: {}
+[9.005377] (-) TimerEvent: {}
+[9.106984] (-) TimerEvent: {}
+[9.209051] (-) TimerEvent: {}
+[9.309357] (-) TimerEvent: {}
+[9.410813] (-) TimerEvent: {}
+[9.511624] (-) TimerEvent: {}
+[9.612529] (-) TimerEvent: {}
+[9.713647] (-) TimerEvent: {}
+[9.816191] (-) TimerEvent: {}
+[9.916456] (-) TimerEvent: {}
+[9.944603] (slam_robot) StdoutLine: {'line': b'running egg_info\n'}
+[10.019644] (-) TimerEvent: {}
+[10.071650] (slam_robot) StdoutLine: {'line': b'writing slam_robot.egg-info/PKG-INFO\n'}
+[10.077254] (slam_robot) StdoutLine: {'line': b'writing dependency_links to slam_robot.egg-info/dependency_links.txt\n'}
+[10.077465] (slam_robot) StdoutLine: {'line': b'writing entry points to slam_robot.egg-info/entry_points.txt\n'}
+[10.077593] (slam_robot) StdoutLine: {'line': b'writing requirements to slam_robot.egg-info/requires.txt\n'}
+[10.077718] (slam_robot) StdoutLine: {'line': b'writing top-level names to slam_robot.egg-info/top_level.txt\n'}
+[10.124031] (-) TimerEvent: {}
+[10.226062] (-) TimerEvent: {}
+[10.306065] (slam_robot) StdoutLine: {'line': b"reading manifest file 'slam_robot.egg-info/SOURCES.txt'\n"}
+[10.308016] (slam_robot) StdoutLine: {'line': b"writing manifest file 'slam_robot.egg-info/SOURCES.txt'\n"}
+[10.330429] (-) TimerEvent: {}
+[10.419682] (slam_robot) StdoutLine: {'line': b'running build_ext\n'}
+[10.422890] (slam_robot) StdoutLine: {'line': b'Creating /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam-robot.egg-link (link to .)\n'}
+[10.434525] (-) TimerEvent: {}
+[10.435839] (slam_robot) StdoutLine: {'line': b'Installing auto_waypoint_generator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.438016] (slam_robot) StdoutLine: {'line': b'Installing go_to script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.439828] (slam_robot) StdoutLine: {'line': b'Installing imu_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.441373] (slam_robot) StdoutLine: {'line': b'Installing list_waypoints script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.442401] (slam_robot) StdoutLine: {'line': b'Installing manual_control_server script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.444087] (slam_robot) StdoutLine: {'line': b'Installing motor_controller script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.457220] (slam_robot) StdoutLine: {'line': b'Installing obstacle_avoidance script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.475239] (slam_robot) StdoutLine: {'line': b'Installing odometry_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.478077] (slam_robot) StdoutLine: {'line': b'Installing waypoint_navigator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot\n'}
+[10.478892] (slam_robot) StdoutLine: {'line': b'\n'}
+[10.479156] (slam_robot) StdoutLine: {'line': b'Installed /home/zaid/SLAM/slam_ws/build/slam_robot\n'}
+[10.479460] (slam_robot) StdoutLine: {'line': b'running symlink_data\n'}
+[10.534930] (-) TimerEvent: {}
+[10.643089] (-) TimerEvent: {}
+[10.705698] (slam_robot) CommandEnded: {'returncode': 0}
+[10.744651] (-) TimerEvent: {}
+[10.846312] (-) TimerEvent: {}
+[10.866219] (slam_robot) JobEnded: {'identifier': 'slam_robot', 'rc': 0}
+[10.871130] (-) EventReactorShutdown: {}

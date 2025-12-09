@@ -1,0 +1,36 @@
+running develop
+running egg_info
+writing slam_robot.egg-info/PKG-INFO
+writing dependency_links to slam_robot.egg-info/dependency_links.txt
+writing entry points to slam_robot.egg-info/entry_points.txt
+writing requirements to slam_robot.egg-info/requires.txt
+writing top-level names to slam_robot.egg-info/top_level.txt
+reading manifest file 'slam_robot.egg-info/SOURCES.txt'
+writing manifest file 'slam_robot.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam-robot.egg-link (link to .)
+Installing auto_waypoint_generator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing go_to script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing imu_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing list_waypoints script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing manual_control_server script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing motor_controller script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing obstacle_avoidance script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing odometry_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+Installing waypoint_navigator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+
+Installed /home/zaid/SLAM/slam_ws/build/slam_robot
+running symlink_data
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/resource/slam_robot -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/ament_index/resource_index/packages
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/package.xml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/launch/mapping.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/launch/rplidar.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/launch/slam_toolbox.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/launch/navigation.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/config/slam_toolbox_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/config/amcl_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/config/nav2_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/urdf/robot.urdf -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/urdf
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/scripts/save_map.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/scripts/go_to.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts
+symbolically linking /home/zaid/SLAM/slam_ws/build/slam_robot/scripts/list_waypoints.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts

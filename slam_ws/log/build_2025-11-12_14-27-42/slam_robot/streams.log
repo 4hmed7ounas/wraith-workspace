@@ -1,0 +1,69 @@
+[3.061s] Invoking command in '/home/zaid/SLAM/slam_ws/build/slam_robot': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/zaid/SLAM/slam_ws/build/slam_robot/build
+[3.522s] running develop
+[3.831s] Removing /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam-robot.egg-link (link to .)
+[3.920s] Invoked command in '/home/zaid/SLAM/slam_ws/build/slam_robot' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/zaid/SLAM/slam_ws/build/slam_robot/build
+[3.922s] Invoking command in '/home/zaid/SLAM/slam_ws/src/slam_robot': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/slam_robot build --build-base /home/zaid/SLAM/slam_ws/build/slam_robot/build install --record /home/zaid/SLAM/slam_ws/build/slam_robot/install.log --single-version-externally-managed install_data --force
+[4.341s] running egg_info
+[4.369s] writing ../../build/slam_robot/slam_robot.egg-info/PKG-INFO
+[4.369s] writing dependency_links to ../../build/slam_robot/slam_robot.egg-info/dependency_links.txt
+[4.370s] writing entry points to ../../build/slam_robot/slam_robot.egg-info/entry_points.txt
+[4.370s] writing requirements to ../../build/slam_robot/slam_robot.egg-info/requires.txt
+[4.370s] writing top-level names to ../../build/slam_robot/slam_robot.egg-info/top_level.txt
+[4.424s] reading manifest file '../../build/slam_robot/slam_robot.egg-info/SOURCES.txt'
+[4.425s] writing manifest file '../../build/slam_robot/slam_robot.egg-info/SOURCES.txt'
+[4.425s] running build
+[4.425s] running build_py
+[4.426s] creating /home/zaid/SLAM/slam_ws/build/slam_robot/build
+[4.426s] creating /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib
+[4.426s] creating /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.426s] copying slam_robot/odometry_publisher.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.426s] copying slam_robot/motor_controller.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.427s] copying slam_robot/obstacle_avoidance.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.427s] copying slam_robot/__init__.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.427s] copying slam_robot/auto_waypoint_generator.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.427s] copying slam_robot/waypoint_navigator.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.427s] copying slam_robot/imu_publisher.py -> /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot
+[4.428s] running install
+[4.438s] running install_lib
+[4.470s] creating /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.470s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/odometry_publisher.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/motor_controller.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/obstacle_avoidance.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/__init__.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/auto_waypoint_generator.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/waypoint_navigator.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.471s] copying /home/zaid/SLAM/slam_ws/build/slam_robot/build/lib/slam_robot/imu_publisher.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot
+[4.472s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/odometry_publisher.py to odometry_publisher.cpython-312.pyc
+[4.475s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/motor_controller.py to motor_controller.cpython-312.pyc
+[4.476s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/obstacle_avoidance.py to obstacle_avoidance.cpython-312.pyc
+[4.478s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/__init__.py to __init__.cpython-312.pyc
+[4.478s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/auto_waypoint_generator.py to auto_waypoint_generator.cpython-312.pyc
+[4.480s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/waypoint_navigator.py to waypoint_navigator.cpython-312.pyc
+[4.482s] byte-compiling /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot/imu_publisher.py to imu_publisher.cpython-312.pyc
+[4.484s] running install_data
+[4.484s] copying resource/slam_robot -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/ament_index/resource_index/packages
+[4.484s] copying package.xml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot
+[4.484s] copying launch/mapping.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+[4.485s] copying launch/rplidar.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+[4.485s] copying launch/slam_toolbox.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+[4.485s] copying launch/navigation.launch.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/launch
+[4.485s] copying config/slam_toolbox_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+[4.485s] copying config/amcl_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+[4.485s] copying config/nav2_params.yaml -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/config
+[4.486s] copying urdf/robot.urdf -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/urdf
+[4.486s] copying scripts/save_map.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts
+[4.486s] copying scripts/go_to.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts
+[4.486s] copying scripts/list_waypoints.py -> /home/zaid/SLAM/slam_ws/install/slam_robot/share/slam_robot/scripts
+[4.486s] running install_egg_info
+[4.518s] Copying ../../build/slam_robot/slam_robot.egg-info to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam_robot-0.0.0-py3.12.egg-info
+[4.519s] running install_scripts
+[4.722s] Installing auto_waypoint_generator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing go_to script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing imu_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing list_waypoints script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing motor_controller script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing obstacle_avoidance script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.724s] Installing odometry_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.725s] Installing waypoint_navigator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[4.730s] writing list of installed files to '/home/zaid/SLAM/slam_ws/build/slam_robot/install.log'
+[4.816s] Invoked command in '/home/zaid/SLAM/slam_ws/src/slam_robot' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/slam_robot build --build-base /home/zaid/SLAM/slam_ws/build/slam_robot/build install --record /home/zaid/SLAM/slam_ws/build/slam_robot/install.log --single-version-externally-managed install_data --force

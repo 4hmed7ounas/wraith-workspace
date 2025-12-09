@@ -1,0 +1,25 @@
+[1.376s] Invoking command in '/home/zaid/SLAM/slam_ws/build/slam_robot': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/zaid/SLAM/slam_ws/build/slam_robot/build --no-deps symlink_data
+[1.878s] running develop
+[2.193s] running egg_info
+[2.221s] writing slam_robot.egg-info/PKG-INFO
+[2.221s] writing dependency_links to slam_robot.egg-info/dependency_links.txt
+[2.221s] writing entry points to slam_robot.egg-info/entry_points.txt
+[2.222s] writing requirements to slam_robot.egg-info/requires.txt
+[2.222s] writing top-level names to slam_robot.egg-info/top_level.txt
+[2.282s] reading manifest file 'slam_robot.egg-info/SOURCES.txt'
+[2.284s] writing manifest file 'slam_robot.egg-info/SOURCES.txt'
+[2.314s] running build_ext
+[2.314s] Creating /home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages/slam-robot.egg-link (link to .)
+[2.315s] Installing auto_waypoint_generator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing go_to script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing imu_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing list_waypoints script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing manual_control_server script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing motor_controller script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.316s] Installing obstacle_avoidance script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.317s] Installing odometry_publisher script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.317s] Installing waypoint_navigator script to /home/zaid/SLAM/slam_ws/install/slam_robot/lib/slam_robot
+[2.317s] 
+[2.317s] Installed /home/zaid/SLAM/slam_ws/build/slam_robot
+[2.317s] running symlink_data
+[2.421s] Invoked command in '/home/zaid/SLAM/slam_ws/build/slam_robot' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/zaid/SLAM/slam_ws/build/slam_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/zaid/SLAM/slam_ws/install/slam_robot/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/zaid/SLAM/slam_ws/build/slam_robot/build --no-deps symlink_data

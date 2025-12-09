@@ -1,0 +1,84 @@
+================================================================================
+                    SLAM ROBOT - FLUTTER APP QUICK START
+================================================================================
+
+MAPPING (3 Steps)
+--------------------------------------------------------------------------------
+
+Terminal 1:
+  cd ~/SLAM/slam_ws && source install/setup.bash
+  ros2 launch slam_robot mapping.launch.py
+
+  → Copy the IP address shown (e.g., 192.168.1.100)
+
+Flutter App:
+  → Connect to robot IP + port 5000
+  → Drive around for 3-5 minutes
+  → Use manual buttons OR toggle auto mode
+
+Terminal 2:
+  ros2 lifecycle set /slam_toolbox configure
+  ros2 lifecycle set /slam_toolbox activate
+
+Terminal 3 (when done):
+  cd ~/SLAM/slam_ws && source install/setup.bash
+  python3 src/slam_robot/scripts/save_map.py MY_MAP_NAME
+
+================================================================================
+
+NAVIGATION (3 Steps)
+--------------------------------------------------------------------------------
+
+Terminal 1:
+  cd ~/SLAM/slam_ws && source install/setup.bash
+  ros2 launch slam_robot navigation.launch.py map:=MY_MAP_NAME
+
+Terminal 2:
+  rviz2
+  → Click "2D Pose Estimate"
+  → Click where robot is on map
+
+Terminal 3:
+  ros2 run slam_robot list_waypoints
+  ros2 run slam_robot go_to Point_B
+  ros2 run slam_robot go_to Point_C
+
+================================================================================
+
+FLUTTER APP CONTROLS
+--------------------------------------------------------------------------------
+  Forward/Back/Left/Right  → Manual driving
+  Speed +/-                → Adjust speed
+  Auto Mode Toggle         → Autonomous exploration
+
+================================================================================
+
+TERMINAL LOGS YOU'LL SEE
+--------------------------------------------------------------------------------
+  [📱] Flutter app connected
+  [⬆️] Moving FORWARD at 30% speed
+  [⬅️] Turning LEFT at 40% speed
+  [⏹️] STOPPED
+  [⚡] Speed INCREASED to 50%
+  [🤖] AUTO MODE ENABLED
+  [👤] MANUAL MODE ENABLED
+  [INFO] ✓ Created Point_A at (0.00, 0.00, 0.00)
+
+================================================================================
+
+FILES SAVED
+--------------------------------------------------------------------------------
+  ~/slam_maps/MY_MAP_NAME.pgm              → Map image
+  ~/slam_maps/MY_MAP_NAME.yaml             → Map metadata
+  ~/slam_maps/MY_MAP_NAME_waypoints.yaml   → Auto waypoints
+
+================================================================================
+
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+  Can't connect?     → Check IP address matches
+  Robot won't move?  → Check Terminal 1 shows [✓] Motors enabled
+  No map?            → Run SLAM activate in Terminal 2
+  No waypoints?      → Drive around for 3+ minutes
+
+================================================================================

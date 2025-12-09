@@ -1,0 +1,335 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    WRAITH ROBOT AUTO-WAYPOINT NAVIGATION                     ║
+║                              System Architecture                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          PHASE 1: MAPPING + WAYPOINTS                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   USER COMMAND
+   ───────────
+   ros2 launch slam_robot mapping.launch.py
+
+                              ┌─────────────────┐
+                              │   HARDWARE      │
+                              ├─────────────────┤
+                              │ RPLidar A2 M12  │
+                              │ MPU6050 IMU     │
+                              │ Wheel Encoders  │
+                              │ Ultrasonic      │
+                              └────────┬────────┘
+                                       │
+                     ┌─────────────────┴─────────────────┐
+                     │                                   │
+          ┌──────────▼──────────┐           ┌───────────▼──────────┐
+          │   SENSOR FUSION     │           │  MAPPING & WAYPOINTS │
+          ├─────────────────────┤           ├──────────────────────┤
+          │ • Odometry Pub      │           │ • SLAM Toolbox       │
+          │ • IMU Pub           │           │   (Async Karto)      │
+          │ • IMU Filter        │           │                      │
+          │ • EKF Fusion        │           │ • Auto Waypoint      │
+          │                     │           │   Generator (NEW!)   │
+          │ → /odometry/filtered│           │                      │
+          └──────────┬──────────┘           │ Every 15s OR 2.5m:   │
+                     │                      │   ✓ Point_A          │
+                     │                      │   ✓ Point_B          │
+                     └──────────┬───────────┤   ✓ Point_C...       │
+                                │           └───────────┬──────────┘
+                                │                       │
+                       ┌────────▼────────┐              │
+                       │   EXPLORATION   │              │
+                       ├─────────────────┤              │
+                       │ Obstacle        │              │
+                       │ Avoidance       │              │
+                       │                 │              │
+                       │ → /cmd_vel      │              │
+                       └────────┬────────┘              │
+                                │                       │
+                       ┌────────▼────────┐              │
+                       │ Motor Controller│              │
+                       └─────────────────┘              │
+                                                        │
+                                               ┌────────▼─────────┐
+   USER SAVES MAP                              │  OUTPUT FILES    │
+   ──────────────                              ├──────────────────┤
+   python3 scripts/save_map.py office          │ office.pgm       │
+                                               │ office.yaml      │
+                                               │ office_waypoints │
+                                               │   .yaml (NEW!)   │
+                                               └──────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      PHASE 2: AUTONOMOUS NAVIGATION                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   USER COMMAND
+   ───────────
+   ros2 launch slam_robot navigation.launch.py map:=office
+
+                              ┌─────────────────┐
+                              │   MAP FILES     │
+                              ├─────────────────┤
+                              │ office.pgm      │
+                              │ office.yaml     │
+                              │ office_waypoints│
+                              │   .yaml         │
+                              └────────┬────────┘
+                                       │
+                     ┌─────────────────┴─────────────────┐
+                     │                                   │
+          ┌──────────▼──────────┐           ┌───────────▼──────────┐
+          │  LOCALIZATION       │           │  WAYPOINT SYSTEM     │
+          ├─────────────────────┤           ├──────────────────────┤
+          │ • Map Server        │           │ • Waypoint Navigator │
+          │   (loads map)       │           │   (loads waypoints)  │
+          │                     │           │                      │
+          │ • AMCL              │           │ Ready to translate:  │
+          │   (particle filter) │           │   Point_A → (x,y,θ)  │
+          │   "Where am I?"     │           │   Point_B → (x,y,θ)  │
+          │                     │           │   Point_C → (x,y,θ)  │
+          │ → map→odom TF       │           └───────────┬──────────┘
+          └──────────┬──────────┘                       │
+                     │                                  │
+                     │                   ┌──────────────┘
+                     │                   │
+                ┌────▼───────────────────▼────┐
+                │    NAV2 NAVIGATION STACK    │
+                ├─────────────────────────────┤
+                │                             │
+                │  ┌────────────────────────┐ │
+                │  │  BT Navigator          │ │
+                │  │  (Behavior Tree)       │ │
+                │  └──────────┬─────────────┘ │
+                │             │                │
+                │  ┌──────────▼─────────────┐ │
+                │  │  Global Planner        │ │
+                │  │  (Dijkstra/A* on map)  │ │
+                │  │  Outputs: waypoint list│ │
+                │  └──────────┬─────────────┘ │
+                │             │                │
+                │  ┌──────────▼─────────────┐ │
+                │  │  Local Planner (DWB)   │ │
+                │  │  - Follows path        │ │
+                │  │  - Avoids obstacles    │ │
+                │  │  - Dynamic window      │ │
+                │  └──────────┬─────────────┘ │
+                │             │                │
+                │  ┌──────────▼─────────────┐ │
+                │  │  Controller Server     │ │
+                │  │  Outputs: /cmd_vel     │ │
+                │  └──────────┬─────────────┘ │
+                └─────────────┼───────────────┘
+                              │
+                     ┌────────▼────────┐
+                     │ Motor Controller│
+                     │   (BTS7960)     │
+                     └────────┬────────┘
+                              │
+                     ┌────────▼────────┐
+                     │  ROBOT MOVES!   │
+                     │       ✓         │
+                     └─────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           USER INTERACTION                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────────────────┐
+   │  STEP 1: List available waypoints                                      │
+   ├─────────────────────────────────────────────────────────────────────────┤
+   │  $ ros2 run slam_robot list_waypoints                                  │
+   │                                                                          │
+   │  Output:                                                                │
+   │    Point_A      → (  0.00,   0.00,  0.00 rad)                          │
+   │    Point_B      → (  2.30,   1.50,  1.57 rad)                          │
+   │    Point_C      → (  4.10,   3.20,  0.00 rad)                          │
+   │    Point_D      → (  6.20,   2.80,  3.14 rad)                          │
+   │    ...                                                                  │
+   └─────────────────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────────────────┐
+   │  STEP 2: Navigate to waypoint                                          │
+   ├─────────────────────────────────────────────────────────────────────────┤
+   │  $ ros2 run slam_robot go_to Point_B                                   │
+   │                                                                          │
+   │  ✓ Navigation goal sent: Point_B                                       │
+   │    Target: (2.30, 1.50, 1.57 rad)                                      │
+   │                                                                          │
+   │  [Robot autonomously navigates to Point_B]                             │
+   └─────────────────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────────────────┐
+   │  STEP 3: Continue navigation                                           │
+   ├─────────────────────────────────────────────────────────────────────────┤
+   │  $ ros2 run slam_robot go_to Point_D                                   │
+   │  $ ros2 run slam_robot go_to Point_F                                   │
+   │  $ ros2 run slam_robot go_to Point_A  # Return home                    │
+   └─────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              DATA FLOW                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   NAVIGATION COMMAND FLOW:
+   ────────────────────────
+
+   User Command
+   │
+   │  ros2 run slam_robot go_to Point_B
+   │
+   ▼
+   ┌─────────────────────┐
+   │ Waypoint Navigator  │  Reads: office_waypoints.yaml
+   │                     │  Finds: Point_B → (2.3, 1.5, 1.57)
+   └──────────┬──────────┘
+              │ Publishes
+              ▼
+   ┌─────────────────────┐
+   │   /goal_pose        │  PoseStamped message
+   │                     │  frame_id: "map"
+   └──────────┬──────────┘  position: (2.3, 1.5, 0)
+              │              orientation: quaternion from 1.57 rad
+              │
+              ▼
+   ┌─────────────────────┐
+   │ Nav2 BT Navigator   │  Receives goal
+   │                     │  Triggers planning
+   └──────────┬──────────┘
+              │
+              ▼
+   ┌─────────────────────┐
+   │ Global Planner      │  Plans path on map
+   │                     │  Current: AMCL pose
+   └──────────┬──────────┘  Target: (2.3, 1.5)
+              │              Output: waypoint list
+              │
+              ▼
+   ┌─────────────────────┐
+   │ Local Planner (DWB) │  Follows path
+   │                     │  Samples velocities
+   └──────────┬──────────┘  Avoids obstacles
+              │              Outputs best velocity
+              │
+              ▼
+   ┌─────────────────────┐
+   │    /cmd_vel         │  Twist message
+   │                     │  linear.x: 0.3 m/s
+   └──────────┬──────────┘  angular.z: 0.5 rad/s
+              │
+              ▼
+   ┌─────────────────────┐
+   │ Motor Controller    │  Converts to PWM
+   │                     │  Drives BTS7960
+   └──────────┬──────────┘  Left/Right motors
+              │
+              ▼
+   ┌─────────────────────┐
+   │   Robot Moves!      │
+   │         ✓           │
+   └─────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          KEY COMPONENTS                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   NEW COMPONENTS:
+   ──────────────
+   ✓ auto_waypoint_generator.py    - Creates Point_A, Point_B, Point_C...
+   ✓ waypoint_navigator.py          - Translates labels to coordinates
+   ✓ go_to.py                       - CLI command for navigation
+   ✓ list_waypoints.py              - Display available waypoints
+   ✓ navigation.launch.py           - Launch Nav2 stack
+   ✓ amcl_params.yaml               - AMCL configuration
+   ✓ nav2_params.yaml               - Nav2 configuration
+
+   EXISTING COMPONENTS (Unchanged):
+   ────────────────────────────────
+   • motor_controller.py            - PWM motor control
+   • odometry_publisher.py          - Wheel encoder odometry
+   • imu_publisher.py               - MPU6050 data
+   • obstacle_avoidance.py          - Random exploration (mapping only)
+   • mapping.launch.py              - Updated to include waypoint generator
+   • slam_toolbox                   - Karto SLAM algorithm
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          FILE OUTPUTS                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   MAPPING OUTPUT:
+   ──────────────
+   ~/slam_maps/
+   ├── office.pgm                    ← Map image (grayscale)
+   ├── office.png                    ← Map visualization
+   ├── office.yaml                   ← Map metadata (resolution, origin)
+   └── office_waypoints.yaml         ← AUTO-GENERATED WAYPOINTS! ✓
+
+   WAYPOINTS FILE STRUCTURE:
+   ────────────────────────
+   map_name: office
+   generation_mode: automatic_time_distance
+   interval_time_seconds: 15.0
+   interval_distance_meters: 2.5
+   total_waypoints: 12
+   waypoints:
+     - label: Point_A
+       x: 0.0
+       y: 0.0
+       theta: 0.0
+       timestamp: 1699876543
+     - label: Point_B
+       x: 2.3
+       y: 1.5
+       theta: 1.57
+       timestamp: 1699876558
+     # ... etc
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                        QUICK COMMAND REFERENCE                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   MAPPING:
+   ───────
+   Terminal 1: ros2 launch slam_robot mapping.launch.py
+   Terminal 2: ros2 lifecycle set /slam_toolbox configure
+   Terminal 2: ros2 lifecycle set /slam_toolbox activate
+   Terminal 2: python3 src/slam_robot/scripts/save_map.py office
+
+   NAVIGATION:
+   ──────────
+   Terminal 1: ros2 launch slam_robot navigation.launch.py map:=office
+   Terminal 2: rviz2  (set initial pose with "2D Pose Estimate")
+   Terminal 3: ros2 run slam_robot list_waypoints
+   Terminal 3: ros2 run slam_robot go_to Point_B
+
+   MONITORING:
+   ──────────
+   ros2 topic list
+   ros2 topic echo /amcl_pose
+   ros2 topic echo /goal_pose
+   ros2 topic echo /cmd_vel
+   ros2 node list
+   ros2 node info /amcl
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              SYSTEM READY!                                   ║
+║                                                                              ║
+║  ✓ Automatic waypoint generation during mapping                            ║
+║  ✓ Label-based navigation (Point_A, Point_B, etc.)                         ║
+║  ✓ Complete Nav2 integration with AMCL                                     ║
+║  ✓ User-friendly CLI commands                                              ║
+║  ✓ Autonomous obstacle avoidance                                           ║
+║                                                                              ║
+║  Total Commands Needed: 5                                                   ║
+║  Total Manual Steps: 1 (set initial pose in RViz)                          ║
+║                                                                              ║
+║  🎉 Professional-grade navigation with minimal user effort! 🎉              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
